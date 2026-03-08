@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/API/">
+    <Project Path="API.Application/API.Application.csproj" />
+    <Project Path="API.Domain/API.Domain.csproj" />
+    <Project Path="API.Repository/API.Repository.csproj" />
+    <Project Path="API/API.csproj" />
+  </Folder>
+  <Folder Name="/UI/">
+    <Project Path="UI.Application/UI.Application.csproj" />
+    <Project Path="UI.Domain/UI.Domain.csproj" />
+    <Project Path="UI/UI.csproj" />
+  </Folder>
+  <Project Path="Common/Common.csproj" />
+</Solution>

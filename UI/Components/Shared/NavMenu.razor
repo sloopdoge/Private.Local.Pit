@@ -1,0 +1,99 @@
+﻿<MudPaper Width="13rem" Elevation="0">
+    
+    <MudButton ButtonType="ButtonType.Button"
+               Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.Add"
+               OnClick="@AddGroup" 
+               FullWidth="true"
+               Class="my-3">
+        Add Group
+    </MudButton>
+    
+    <MudNavMenu Bordered="true">
+
+        @foreach (var group in GroupState.Groups)
+        {
+            <MudNavGroup Title="@group.Environment">
+
+                <TitleContent>
+                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+
+                        <MudBadge Content="@(group.Credentials.Count)"
+                                  Color="Color.Info"
+                                  Origin="@Origin.CenterRight"
+                                  BadgeClass="mx-2">
+                            
+                            <MudText Typo="Typo.subtitle1">
+                                @group.Environment
+                            </MudText>
+                        </MudBadge>
+
+                        <MudSpacer/>
+
+                        <MudMenu Icon="@Icons.Material.Filled.MoreVert"
+                                 Size="Size.Small"
+                                 AnchorOrigin="Origin.TopRight"
+                                 TransformOrigin="Origin.TopRight"
+                                 Dense="true">
+                            
+                            <MudMenuItem OnClick="@(() => AddCredential(group.Id))">
+                                <MudStack Row="true" 
+                                          AlignItems="AlignItems.Center" 
+                                          Justify="Justify.SpaceBetween">
+                                    <MudIcon Icon="@Icons.Material.Filled.Add" Class="mr-2"/>
+                                    Add credential
+                                </MudStack>
+                            </MudMenuItem>
+                            
+                            <MudMenuItem OnClick="@(() => OpenGroupDetails(group.Id))">
+                                <MudStack Row="true" 
+                                          AlignItems="AlignItems.Center" 
+                                          Justify="Justify.SpaceBetween">
+                                    <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-2" />
+                                    Open details
+                                </MudStack>
+                            </MudMenuItem>
+
+                            <MudMenuItem OnClick="@(() => EditGroup(group.Id))">
+                                <MudStack Row="true" 
+                                          AlignItems="AlignItems.Center" 
+                                          Justify="Justify.SpaceBetween">
+                                    <MudIcon Icon="@Icons.Material.Filled.Edit" Class="mr-2"/>
+                                    Edit group
+                                </MudStack>
+                            </MudMenuItem>
+
+                            <MudMenuItem OnClick="@(() => DeleteGroup(group.Id))">
+                                <MudStack Row="true" 
+                                          AlignItems="AlignItems.Center" 
+                                          Justify="Justify.SpaceBetween">
+                                    <MudIcon Icon="@Icons.Material.Filled.Delete" Class="mr-2"/>
+                                    Delete group
+                                </MudStack>
+                            </MudMenuItem>
+
+                        </MudMenu>
+                    </MudStack>
+                </TitleContent>
+
+                <ChildContent>
+
+                    @foreach (var credential in group.Credentials)
+                    {
+                        <MudNavLink Href="@($"credentials/{credential.Id}")">
+                            
+                            <MudStack Row="true"
+                                      Justify="Justify.SpaceBetween"
+                                      AlignItems="AlignItems.Center" >
+
+                                <MudText Typo="Typo.subtitle2">
+                                    @credential.Title
+                                </MudText>
+                            </MudStack>
+                        </MudNavLink>
+                    }
+                </ChildContent>
+            </MudNavGroup>
+        }
+    </MudNavMenu>
+</MudPaper>

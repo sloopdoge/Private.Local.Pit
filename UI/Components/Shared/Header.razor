@@ -1,0 +1,35 @@
+﻿<MudAppBar Elevation="1">
+    <MudIconButton Icon="@(_sideBarOpened ? Icons.Material.Filled.ArrowCircleLeft : Icons.Material.Filled.ArrowCircleRight)" 
+                   Color="Color.Inherit" 
+                   Edge="Edge.Start" 
+                   OnClick="@ToggleSidebar" 
+                   Class="mr-2"/>
+    
+    <MudDivider Vertical="true"/>
+    
+    <MudIconButton Icon="@Icons.Material.Filled.Home" 
+                   Color="Color.Inherit" 
+                   Edge="Edge.Start" 
+                   OnClick="@GoToMainPage" 
+                   Class="mx-2"/>
+    
+    <MudSpacer />
+    
+    <MudStack Row="true" Spacing="2">
+        
+        <MudButton StartIcon="@Icons.Material.Filled.AddCircle"
+                   Color="Color.Primary"
+                   OnClick="@AddGroup">
+            Add Group
+        </MudButton>
+
+        <MudDivider Vertical="true"/>
+
+        <MudButton StartIcon="@Icons.Material.Filled.AddCircle"
+                   Color="Color.Secondary"
+                   OnClick="@AddCredential"
+                   Class="ml-2">
+            Add Credential
+        </MudButton>
+    </MudStack>
+</MudAppBar>

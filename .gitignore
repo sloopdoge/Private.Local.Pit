@@ -1,0 +1,37 @@
+﻿# Default ignored files
+/shelf/
+/workspace.xml
+# Rider ignored files
+/contentModel.xml
+/projectSettingsUpdater.xml
+/modules.xml
+/.idea.Private.Local.PIT.iml
+# Ignored default folder with query files
+/queries/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+/.idea/*
+/obj/
+/bin/
+/API/obj/
+/API/bin/
+/API.Application/obj/
+/API.Application/bin/
+/API.Domain/obj/
+/API.Domain/bin/
+/API.Repository/obj/
+/API.Repository/bin/
+/UI/obj/
+/UI/bin/
+/UI/node_modules/
+/UI.Application/obj/
+/UI.Application/bin/
+/UI.Domain/obj/
+/UI.Domain/bin/
+/Common/obj/
+/Common/bin/
+/identifier.sqlite
+/Private.Local.PIT.sln.DotSettings.user
