@@ -6,26 +6,21 @@ namespace API;
 
 public static class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
         builder.Services.AddDbContext<AppDbContext>(opt =>
         {
-            var dataPath = Path.Combine(AppContext.BaseDirectory, "data");
-            Directory.CreateDirectory(dataPath);
-
-            var dbPath = Path.Combine(dataPath, "pit.db");
-            
-            opt.UseSqlite($"Data Source={dbPath}");
+            opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
         });
-        
+
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
         builder.Services.AddRepositories();
         builder.Services.AddServices();
         builder.Services.AddPasswordEncryptors();
-        
+
         builder.Services.AddControllers();
 
         var app = builder.Build();
@@ -36,13 +31,15 @@ public static class Program
         }
 
         app.MapControllers();
-        
-        using (var scope = app.Services.CreateScope())
+
+        await using (var scope = app.Services.CreateAsyncScope())
         {
-            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            db.Database.Migrate();
+            var dbContext = scope.ServiceProvider
+                .GetRequiredService<AppDbContext>();
+
+            await dbContext.Database.MigrateAsync();
         }
-        
-        app.Run();
+
+        await app.RunAsync();
     }
 }
